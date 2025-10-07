@@ -1,0 +1,13 @@
+apiVersion: webapp.lifen.fr/v1
+kind: VmAlertOperator
+metadata:
+  labels:
+    app.kubernetes.io/name: vmalertoperator
+    app.kubernetes.io/managed-by: kustomize
+  name: vmalertoperator-sample
+spec:
+  grafanaUrl: "http://localhost:8888"
+  grafanaToken: ""
+  datasourceUrl: "http://victoriametrics:8428"
+  notifierUrl: "http://alertmanager:9093"
+  syncInterval: "5s"

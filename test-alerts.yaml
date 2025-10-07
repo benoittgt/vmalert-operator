@@ -1,0 +1,23 @@
+groups:
+  - name: test-alerts
+    interval: 30s
+    rules:
+      - alert: HighCPUUsage
+        expr: node_cpu_usage > 70
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is {{ $value }}%"
+
+      - alert: MemoryPressure
+        expr: node_memory_available < 1000000000
+        for: 10m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Low memory on {{ $labels.instance }}"
+          description: "Available memory is {{ $value }} bytes"

@@ -8,4 +8,14 @@ layout:
 - go.kubebuilder.io/v4
 projectName: vmalertoperator
 repo: lifen.fr/vmalertoperator
+resources:
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: lifen.fr
+  group: webapp
+  kind: VmAlertOperator
+  path: lifen.fr/vmalertoperator/api/v1
+  version: v1
 version: "3"
