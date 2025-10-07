@@ -22,16 +22,27 @@ Bridge Grafana Alerting UI with VictoriaMetrics VMAlert execution.
 
 ```sh
 make install
+make run
 ```
 
 ```sh
 kubectl apply -k config/samples/
 ```
 
-For the fake python
+For the fake python, and modify `webapp_v1_vmalertoperator.yaml`
 
 ```
 ./test-alerts-server.py
+```
+
+Check changes
+```
+kubectl get vmalert,vmrule
+```
+or logs if you have installed vmoperator
+```
+helm install vm-operator vm/victoria-metrics-operator -n vm-operator --set createCRDs=true
+kubectl logs -l app.kubernetes.io/name=vmalert
 ```
 
 ## Cleanup
